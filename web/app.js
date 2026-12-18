@@ -243,7 +243,8 @@ function finishOnboarding(save) {
     const o = document.createElement("option");
     o.value = l.code; o.textContent = l.name; sel.append(o);
   });
-  let saved = store.get("lang") || (navigator.language || "en").slice(0, 2);
+  // Главный язык английский: по умолчанию всегда он, другой язык только если человек выбрал его сам.
+  let saved = store.get("lang") || "en";
   if (!languages.some((l) => l.code === saved)) saved = "en";
   sel.value = saved;
   const savedCat = store.get("cat");
