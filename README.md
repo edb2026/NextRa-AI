@@ -2,41 +2,43 @@
 
 **From Idea to Execution.**
 
-NEXTRA AI — это «совет ИИ» для предпринимателя. Вы ставите одну задачу, несколько моделей от разных компаний решают её независимо и проверяют друг друга, а вы получаете один результат с пометкой, где модели разошлись во мнениях. Проект запоминает ваш бизнес, превращает результат в готовый документ и работает на 20 языках.
+**[Open the app →](web/)**
 
-## Статус
+NEXTRA AI is an "AI council" for entrepreneurs. You give one task, several models from different companies answer it independently and review each other, and you get one result with the points of disagreement marked. It also remembers your business, turns results into ready-to-use documents, and works in 20 languages.
 
-Неделя 1: каркас проекта. Council работает как заготовка (3 модели → взаимная оценка → итог председателя), интерфейс минимальный, переводы на 3 языках.
+## What works today (`web/`)
 
-## Что уже есть в `web/`
+- Pick the result you want: my business, smarter answers, pictures, short videos, long videos, music.
+- Get a ready message for your task, including the goal and the one-line business description you chose to share, then **Copy and open** it in your own AI app (ChatGPT, Claude, Gemini, Grok, Meta AI, DeepSeek, Copilot). It works with your own account and nothing goes through our server.
+- Fallback "open website" button, notes about free versions, independence notice.
+- Short onboarding and a 3-question level test. Everything is stored only on your device.
+- AI council as step 3 (needs the worker and API keys, see below).
+- English is the main language. Translations: English, Russian, Spanish. Other languages fall back to English. Right-to-left layout is ready for Arabic and Urdu.
 
-- Выбор по результату: мой бизнес, умные ответы, картинки, короткие и длинные видео, музыка.
-- Готовое сообщение под задачу (с учётом цели и строки о бизнесе, которые человек указал) и кнопка «Скопировать и открыть» в его собственном приложении ИИ (ChatGPT, Claude, Gemini, Grok, Meta AI, DeepSeek, Copilot). Работает с аккаунтом человека, через наш сервер ничего не идёт.
-- Запасной вариант «открыть сайт», пометки о бесплатных версиях, оговорка о независимости.
-- Знакомство (имя, цель, строка о бизнесе, хранится только на устройстве) и тест уровня из 3 вопросов.
-- Совет ИИ (Council) на одной странице с остальным, как «шаг 3».
-- Главный язык английский (по умолчанию всегда он, другой язык включается только по выбору человека). Переводы: en, ru, es, остальные показывают английский. Письмо справа налево включается для арабского и урду.
+## Status
 
-## Структура
+Week 1: project skeleton. The council is a first draft (3 models → anonymous peer review → chairman summary). Not yet running without API keys.
 
-| Папка | Что внутри |
+## Structure
+
+| Folder | Contents |
 |---|---|
-| `web/` | Статический фронтенд (Cloudflare Pages или GitHub Pages) и файлы переводов `web/i18n/` |
-| `worker/` | Бэкенд на Cloudflare Workers: логика Council, ключи моделей хранятся только здесь |
-| `docs/` | План работ, список первых задач, заметки |
+| `web/` | Static front end and translation files in `web/i18n/` |
+| `worker/` | Cloudflare Worker with the council logic. API keys live only here |
+| `docs/` | Task list, free-tier notes (working notes are in Russian) |
 
-## Бесплатный стек
+## Free stack
 
-GitHub (код, Issues) · Cloudflare Pages и Workers (хостинг и бэкенд) · Supabase (база и вход, подключим на неделе 3) · Gemini API, Groq, OpenRouter (модели на бесплатных тарифах).
+GitHub (code, Issues) · GitHub Pages or Cloudflare Pages (hosting) · Cloudflare Workers (backend) · Supabase (database and login, later) · Gemini API, Groq, OpenRouter (models on free tiers; see `docs/limits.md`).
 
-## Запуск (когда получите ключи)
+## Run locally
 
-1. Скопируйте `worker/.dev.vars.example` в `worker/.dev.vars` и впишите ключи. Этот файл в `.gitignore`.
-2. В папке `worker/`: `npx wrangler dev`
-3. В `web/app.js` проверьте адрес `API_URL`, откройте `web/index.html` через любой статический сервер (например, `npx serve web`).
+1. Copy `worker/.dev.vars.example` to `worker/.dev.vars` and add your keys. This file is in `.gitignore`.
+2. In `worker/`: `npx wrangler dev`
+3. Check `API_URL` in `web/app.js`, then serve the front end: `npx serve web`
 
-## Правила безопасности
+## Security rules
 
-- Ключи API никогда не попадают в репозиторий и на клиент. Только `.dev.vars` локально и секреты Cloudflare (`wrangler secret put ИМЯ`).
-- Названия моделей меняются: не зашивайте их в код, они лежат в `worker/wrangler.toml`.
-- Перед платными функциями проверьте условия бесплатных тарифов провайдеров (коммерческое использование, данные пользователей).
+- API keys never go into the repository or the browser. Use `.dev.vars` locally and Cloudflare secrets in production (`wrangler secret put NAME`).
+- Model names change often, so they live in `worker/wrangler.toml`, not in code.
+- Before paid features, re-check each provider's free-tier terms (commercial use, user data).
