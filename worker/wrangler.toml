@@ -1,0 +1,9 @@
+name = "nextra-council"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "*"
+# Названия моделей меняются. Проверьте актуальные в документации провайдеров и впишите свои.
+COUNCIL_MODELS = '[{"provider":"gemini","model":"ВПИШИТЕ_МОДЕЛЬ"},{"provider":"groq","model":"ВПИШИТЕ_МОДЕЛЬ"},{"provider":"openrouter","model":"ВПИШИТЕ_БЕСПЛАТНУЮ_МОДЕЛЬ"}]'
+CHAIRMAN_MODEL = '{"provider":"gemini","model":"ВПИШИТЕ_МОДЕЛЬ"}'

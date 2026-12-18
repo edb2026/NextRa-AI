@@ -1,0 +1,13 @@
+{
+  "title": "NEXTRA AI",
+  "tagline": "From Idea to Execution.",
+  "taskLabel": "Describe your task or idea",
+  "taskPlaceholder": "For example: I want to open a mobile coffee cart in Austin. Is this a good idea?",
+  "run": "Ask the council",
+  "running": "The council is working...",
+  "final": "Result",
+  "answers": "Individual answers",
+  "error": "Something went wrong. Please try again.",
+  "tooMany": "Too many requests. Please wait a minute.",
+  "disclaimer": "AI can be wrong. Check important facts yourself."
+}
