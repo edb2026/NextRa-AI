@@ -116,6 +116,11 @@
       "beginner": "Start with “Smarter answers”: pick a message, copy it and open your AI. Then try the council on one real task.",
       "advanced": "Use the council to compare several AIs on one task, and keep a short note about your business in your profile.",
       "pro": "Use the council on hard decisions. Agents and automation are coming next."
-    }
+    },
+    "heading": "New to AI?"
+  },
+  "hero": {
+    "title": "One task. Several AIs. One answer you can check.",
+    "sub": "Describe what you need. Open it in your own AI with one tap, or let a council of AIs from different companies answer, review each other, and show you where they disagree."
   }
 }

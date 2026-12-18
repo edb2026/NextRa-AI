@@ -60,6 +60,7 @@ function renderCats() {
   box.innerHTML = "";
   catalog.categories.forEach((c) => {
     const b = document.createElement("button");
+    b.className = "chip";
     b.textContent = tr(`cat.${c.id}.name`);
     b.setAttribute("aria-pressed", String(c.id === cat));
     b.addEventListener("click", () => { cat = c.id; store.set("cat", cat); renderCats(); renderApps(); refreshPrompt(); });
@@ -126,7 +127,7 @@ function copyAndOpen(webOnly) {
   if (win) { try { win.opener = null; } catch {} }
   copying.then(
     () => { $("status").textContent = win ? tr("copied") : tr("popupBlocked"); },
-    () => { $("status").textContent = tr("copyFailed"); $("prompt").select(); }
+    () => { $("status").textContent = tr("copyFailed"); $("promptBox").open = true; $("prompt").select(); }
   );
 }
 
@@ -139,6 +140,7 @@ function show(data) {
   out.append(card);
   if (data.answers && data.answers.length) {
     const d = document.createElement("details");
+    d.className = "more";
     const s = document.createElement("summary");
     s.textContent = tr("answers");
     d.append(s);

@@ -4,93 +4,186 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NEXTRA AI</title>
+  <meta name="description" content="Give one task. Several AIs answer, review each other, and you get one result you can check.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#0b0d12; --fg:#e8eaf0; --muted:#8b92a5; --card:#151925; --line:#2a3042; --accent:#6c8cff; }
+    :root {
+      --paper:#F5F6FB; --surface:#FFFFFF; --ink:#12162B; --muted:#5B627D; --line:#DDE0EE;
+      --blue:#3A47E8; --on-blue:#FFFFFF; --soft:#ECEEFB; --amber:#F2A413; --mint:#12A06F;
+      --shadow: 0 1px 0 var(--line), 0 28px 56px -28px rgba(18,22,43,.28);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper:#0C0F1E; --surface:#141934; --ink:#EEF0FB; --muted:#9AA1BE; --line:#262C4D;
+        --blue:#8590FF; --on-blue:#0C0F1E; --soft:#1B2142;
+        --shadow: 0 1px 0 var(--line), 0 28px 56px -28px rgba(0,0,0,.7);
+      }
+    }
     * { box-sizing: border-box; }
-    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
-    main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
-    header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
-    h1 { margin:0; font-size:1.4rem; } h2 { font-size:1.05rem; margin:28px 0 10px; }
-    .tag { color:var(--muted); margin:4px 0 12px; }
-    select, textarea, input, button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
-    textarea, input[type=text] { width:100%; }
-    textarea { min-height:96px; resize:vertical; }
-    button { cursor:pointer; }
-    button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin:0; background:var(--paper); color:var(--ink);
+      font:400 16px/1.55 "Onest", system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:18px 0; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.02em; font-size:1.15rem; }
+    .brand svg { width:26px; height:26px; flex:none; }
+
+    select, textarea, input[type=text], button { font:inherit; color:inherit; }
+    select, textarea, input[type=text] {
+      background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 13px; width:100%;
+    }
+    select { width:auto; padding-right:8px; }
+    textarea { min-height:104px; resize:vertical; line-height:1.5; }
+    :focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+    button { cursor:pointer; border:1px solid var(--line); background:var(--surface); border-radius:12px; padding:11px 16px; font-weight:600; }
     button:disabled { opacity:.6; cursor:wait; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; }
-    .grid button[aria-pressed=true] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
-    .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
-    .card { background:var(--card); border-radius:12px; padding:16px; margin-top:16px; white-space:pre-wrap; }
-    .panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:16px; }
-    label { display:block; margin:10px 0 4px; }
-    details { margin-top:16px; color:var(--muted); }
-    small { color:var(--muted); display:block; margin-top:24px; }
+    button.primary { background:var(--blue); border-color:var(--blue); color:var(--on-blue); }
+    button.primary:active { transform: translateY(1px); }
+    button.chip { border-radius:999px; padding:8px 14px; font-weight:500; background:transparent; }
+    button.chip[aria-pressed=true] { background:var(--ink); border-color:var(--ink); color:var(--paper); font-weight:600; }
+
+    .hero { display:grid; gap:28px; padding:12px 0 36px; }
+    .hero h1 { font-weight:800; letter-spacing:-.035em; line-height:1.04; margin:0;
+      font-size:clamp(2.1rem, 6.2vw + .4rem, 3.9rem); text-wrap:balance; }
+    .hero p.sub { color:var(--muted); font-size:1.1rem; max-width:34em; margin:16px 0 0; text-wrap:pretty; }
+    .art { width:100%; max-width:440px; margin-top:22px; color:var(--blue); }
+    .art .a { color:var(--amber); }
+
+    .console { background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:20px; box-shadow:var(--shadow); }
+    .console h2, .block h2 { font-size:1rem; font-weight:700; letter-spacing:-.01em; margin:22px 0 10px; }
+    .console h2:first-of-type { margin-top:6px; }
+    .greet { font-weight:600; margin:0 0 4px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .note { color:var(--muted); font-size:.92rem; margin:10px 0 0; }
+    label { display:block; font-weight:500; font-size:.92rem; margin:14px 0 6px; }
+    .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center; }
+    .row select { flex:1 1 140px; min-width:0; }
+    details.pv { margin-top:12px; }
+    details.pv summary { cursor:pointer; color:var(--muted); font-size:.92rem; }
+    details.pv textarea { margin-top:8px; min-height:120px; }
+
+    .panel { background:var(--soft); border-radius:16px; padding:16px; margin:0 0 16px; }
+
+    .below { display:grid; gap:16px; padding-bottom:40px; }
+    .block { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:20px; }
+    .block h2 { margin-top:0; }
+    .card { background:var(--soft); border-radius:14px; border-left:4px solid var(--mint); padding:14px 16px; margin-top:14px; white-space:pre-wrap; }
+    details.more { margin-top:12px; color:var(--muted); }
+    details.more .card { border-left-color:var(--line); }
+    #quiz { margin-top:14px; }
+    #quiz fieldset { border:0; padding:0; margin:12px 0 0; }
+    #quiz legend { font-weight:600; padding:0; margin-bottom:4px; }
+    #quiz label { display:flex; gap:8px; align-items:center; margin:4px 0; font-weight:400; font-size:1rem; }
+    #quiz input { width:auto; accent-color:var(--blue); }
+    #levelResult { font-weight:600; }
+
+    footer { border-top:1px solid var(--line); padding:20px 0 40px; color:var(--muted); font-size:.9rem; }
+    footer p { margin:4px 0; max-width:46em; }
     [hidden] { display:none !important; }
+
+    @media (min-width: 900px) {
+      .hero { grid-template-columns: 1fr 1fr; gap:56px; align-items:start; padding-top:36px; }
+      .below { grid-template-columns: 1fr 1fr; }
+      .console { padding:26px; }
+      .hero > div:first-child { position:sticky; top:28px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      button { transition: background-color .15s, border-color .15s; }
+    }
   </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1 id="title"></h1>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="color:var(--blue)">
+        <path d="M3 5c6 0 9 4 12 8"/><path d="M3 13h12"/><path d="M3 21c6 0 9-4 12-8"/><circle cx="20" cy="13" r="3" fill="currentColor" stroke="none"/>
+      </svg>
+      <span id="title">NEXTRA AI</span>
+    </div>
     <select id="lang" aria-label="Language"></select>
   </header>
-  <p class="tag" id="tagline"></p>
-  <p id="greeting"></p>
 
-  <section id="onboard" class="panel" hidden>
-    <strong data-i18n="onboard.title"></strong>
-    <label for="obName" data-i18n="onboard.name"></label>
-    <input type="text" id="obName" autocomplete="given-name">
-    <label for="obGoal" data-i18n="onboard.goal"></label>
-    <select id="obGoal"></select>
-    <label for="obBiz" data-i18n="onboard.business"></label>
-    <input type="text" id="obBiz">
-    <p class="tag" data-i18n="onboard.privacy"></p>
-    <div class="row">
-      <button class="primary" id="obStart" data-i18n="onboard.start"></button>
-      <button id="obSkip" data-i18n="onboard.skip"></button>
+  <section class="hero">
+    <div>
+      <h1 data-i18n="hero.title"></h1>
+      <p class="sub" data-i18n="hero.sub"></p>
+      <svg class="art" viewBox="0 0 440 120" role="img" aria-label="Three AI answers converge into one result; one line carries an amber mark where the models disagree">
+        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".9">
+          <path d="M10 20C150 20 240 60 388 60"/>
+          <path d="M10 60C150 60 240 60 388 60" opacity=".7"/>
+          <path d="M10 100C150 100 240 60 388 60" opacity=".5"/>
+        </g>
+        <g fill="currentColor"><circle cx="10" cy="20" r="6"/><circle cx="10" cy="60" r="6" opacity=".7"/><circle cx="10" cy="100" r="6" opacity=".5"/><circle cx="396" cy="60" r="10"/></g>
+        <circle class="a" cx="196" cy="41" r="6" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <div class="console">
+      <p class="greet" id="greeting"></p>
+
+      <section id="onboard" class="panel" hidden>
+        <strong data-i18n="onboard.title"></strong>
+        <label for="obName" data-i18n="onboard.name"></label>
+        <input type="text" id="obName" autocomplete="given-name">
+        <label for="obGoal" data-i18n="onboard.goal"></label>
+        <select id="obGoal"></select>
+        <label for="obBiz" data-i18n="onboard.business"></label>
+        <input type="text" id="obBiz">
+        <p class="note" data-i18n="onboard.privacy"></p>
+        <div class="row">
+          <button class="primary" id="obStart" data-i18n="onboard.start"></button>
+          <button id="obSkip" data-i18n="onboard.skip"></button>
+        </div>
+      </section>
+
+      <h2 data-i18n="step1"></h2>
+      <div id="cats" class="chips"></div>
+      <p class="note" id="catNote"></p>
+
+      <h2 data-i18n="step2"></h2>
+      <label for="task" data-i18n="taskLabel" style="margin-top:0"></label>
+      <textarea id="task"></textarea>
+      <div class="row">
+        <select id="appSel" aria-label="Your AI"></select>
+        <button class="primary" id="copyOpen" data-i18n="copyOpen"></button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button id="openWeb" data-i18n="openWeb"></button>
+      </div>
+      <p class="note" id="status" role="status"></p>
+      <p class="note" id="tips"></p>
+      <details class="pv" id="promptBox">
+        <summary data-i18n="promptLabel"></summary>
+        <textarea id="prompt" readonly aria-label="Your ready message"></textarea>
+      </details>
+      <p class="note" data-i18n="freeNote"></p>
+      <p class="note" data-i18n="noApp"></p>
     </div>
   </section>
 
-  <section id="step1">
-    <h2 data-i18n="step1"></h2>
-    <div id="cats" class="grid"></div>
-    <p class="tag" id="catNote"></p>
-  </section>
-
-  <section id="step2">
-    <h2 data-i18n="step2"></h2>
-    <label for="task" data-i18n="taskLabel"></label>
-    <textarea id="task"></textarea>
-    <label for="prompt" data-i18n="promptLabel"></label>
-    <textarea id="prompt" readonly></textarea>
-    <label for="appSel" data-i18n="appLabel"></label>
-    <div class="row" style="margin-top:0">
-      <select id="appSel"></select>
-      <button class="primary" id="copyOpen" data-i18n="copyOpen"></button>
-      <button id="openWeb" data-i18n="openWeb"></button>
+  <section class="below">
+    <div class="block" id="step3">
+      <h2 data-i18n="step3"></h2>
+      <p class="note" style="margin-top:0" data-i18n="councilNote"></p>
+      <div class="row"><button class="primary" id="run" data-i18n="run"></button></div>
+      <div id="out"></div>
     </div>
-    <p class="tag" id="status" role="status"></p>
-    <p class="tag" id="tips"></p>
-    <p class="tag" data-i18n="freeNote"></p>
-    <p class="tag" data-i18n="noApp"></p>
+    <div class="block" id="levelBox">
+      <h2 data-i18n="level.heading"></h2>
+      <button id="levelBtn" data-i18n="level.btn"></button>
+      <div id="quiz" hidden></div>
+    </div>
   </section>
 
-  <section id="step3">
-    <h2 data-i18n="step3"></h2>
-    <p class="tag" data-i18n="councilNote"></p>
-    <button class="primary" id="run" data-i18n="run"></button>
-    <div id="out"></div>
-  </section>
-
-  <section id="levelBox">
-    <button id="levelBtn" data-i18n="level.btn"></button>
-    <div id="quiz" class="panel" hidden></div>
-  </section>
-
-  <small id="disclaimer"></small>
-</main>
+  <footer>
+    <p id="tagline"></p>
+    <p id="disclaimer"></p>
+  </footer>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

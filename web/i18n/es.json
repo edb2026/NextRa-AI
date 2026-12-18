@@ -116,6 +116,11 @@
       "beginner": "Empieza con «Respuestas más inteligentes»: elige un mensaje, cópialo y abre tu IA. Luego prueba el consejo con una tarea real.",
       "advanced": "Usa el consejo para comparar varias IA en una tarea y guarda una nota corta de tu negocio en tu perfil.",
       "pro": "Usa el consejo en decisiones difíciles. Los agentes y la automatización llegan después."
-    }
+    },
+    "heading": "¿Nuevo en la IA?"
+  },
+  "hero": {
+    "title": "Una tarea. Varias IA. Una respuesta que puedes comprobar.",
+    "sub": "Describe lo que necesitas. Ábrelo en tu propia IA con un toque, o deja que un consejo de IA de distintas empresas responda, se revise entre sí y te muestre dónde discrepan."
   }
 }
