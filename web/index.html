@@ -31,6 +31,16 @@
   <label for="task" id="taskLabel"></label>
   <textarea id="task"></textarea>
   <button id="run"></button>
+  <section id="openBox" style="margin-top:28px">
+    <label for="appSel" id="openIn"></label>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px">
+      <select id="appSel" aria-label="AI app"></select>
+      <button id="copyOpen" style="margin-top:0"></button>
+    </div>
+    <p id="status" class="tag" role="status"></p>
+    <label for="prompt" id="yourPrompt"></label>
+    <textarea id="prompt" readonly></textarea>
+  </section>
   <div id="out"></div>
   <small id="disclaimer"></small>
 </main>

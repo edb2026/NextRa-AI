@@ -9,5 +9,13 @@
   "answers": "Respuestas individuales",
   "error": "Algo salió mal. Inténtalo de nuevo.",
   "tooMany": "Demasiadas solicitudes. Espera un minuto.",
-  "disclaimer": "La IA puede equivocarse. Verifica tú mismo los datos importantes."
+  "disclaimer": "La IA puede equivocarse. Verifica tú mismo los datos importantes.",
+  "openIn": "Abrir en mi IA",
+  "copyOpen": "Copiar y abrir",
+  "copied": "Copiado. Si el chat está vacío, pega el texto (Ctrl+V o mantén pulsado).",
+  "copyFailed": "No se pudo copiar automáticamente. Selecciona el texto de abajo y cópialo.",
+  "popupBlocked": "La aplicación no se abrió. Ábrela tú y pega el texto.",
+  "promptTemplate": "Eres un asesor con experiencia para dueños de pequeños negocios. Tarea: {task}\n\nResponde paso a paso, sé concreto, indica dónde no estás seguro y termina con una lista corta de lo que debo verificar yo mismo.",
+  "yourPrompt": "Tu mensaje listo",
+  "emptyTask": "Escribe primero tu tarea."
 }

@@ -9,5 +9,13 @@
   "answers": "Individual answers",
   "error": "Something went wrong. Please try again.",
   "tooMany": "Too many requests. Please wait a minute.",
-  "disclaimer": "AI can be wrong. Check important facts yourself."
+  "disclaimer": "AI can be wrong. Check important facts yourself.",
+  "openIn": "Open in my AI",
+  "copyOpen": "Copy and open",
+  "copied": "Copied. If the chat is empty, just paste (Ctrl+V or long-press).",
+  "copyFailed": "Could not copy automatically. Select the text below and copy it.",
+  "popupBlocked": "The app did not open. Open it yourself and paste the text.",
+  "promptTemplate": "You are an experienced advisor to small-business owners. Task: {task}\n\nAnswer step by step, be concrete, say where you are unsure, and finish with a short list of what I should verify myself.",
+  "yourPrompt": "Your ready message",
+  "emptyTask": "Write your task first."
 }
