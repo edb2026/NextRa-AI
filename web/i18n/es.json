@@ -1,8 +1,41 @@
 {
   "title": "NEXTRA AI",
   "tagline": "De la idea a la ejecución.",
-  "taskLabel": "Describe tu tarea o idea",
-  "taskPlaceholder": "Por ejemplo: quiero abrir un carrito de café móvil en Austin. ¿Es una buena idea?",
+  "greeting": "Hola, {name}. ¿Qué quieres lograr?",
+  "greetingAnon": "Hola. ¿Qué quieres lograr?",
+  "onboard": {
+    "title": "Vamos a conocernos",
+    "name": "Tu nombre (opcional)",
+    "namePh": "Escribe tu nombre",
+    "goal": "Uso la IA sobre todo para",
+    "business": "Una línea sobre tu negocio (opcional)",
+    "businessPh": "p. ej.: tengo un carrito de café móvil en Austin",
+    "start": "Empezar",
+    "skip": "Omitir",
+    "privacy": "Se guarda solo en este dispositivo."
+  },
+  "goals": {
+    "home": "El hogar",
+    "work": "El trabajo",
+    "study": "Estudiar",
+    "business": "Mi propio negocio"
+  },
+  "step1": "1. ¿Qué resultado quieres?",
+  "step2": "2. Describe la tarea y abre tu IA",
+  "step3": "3. O deja que un consejo de IA decida aquí",
+  "taskLabel": "Tu tarea o idea",
+  "promptLabel": "Tu mensaje listo",
+  "copyOpen": "Copiar y abrir",
+  "openWeb": "Abrir el sitio web",
+  "appLabel": "Tu IA",
+  "freeNote": "Estas aplicaciones tienen versiones gratuitas, con límites. Los planes de pago suelen dar respuestas más profundas.",
+  "variesNote": "No todas las aplicaciones ni planes pueden hacerlo. Si la tuya no puede, te lo dirá; prueba otra de la lista.",
+  "copied": "Copiado. Si el chat está vacío, pega el texto (Ctrl+V o mantén pulsado).",
+  "copyFailed": "No se pudo copiar automáticamente. Selecciona el texto del cuadro y cópialo.",
+  "popupBlocked": "La aplicación no se abrió. Ábrela tú y pega el texto.",
+  "emptyTask": "Escribe primero tu tarea.",
+  "noApp": "¿No tienes la aplicación? Usa el sitio web o instálala desde App Store o Google Play.",
+  "councilNote": "Varias IA de distintas empresas responden por separado, se revisan entre sí y recibes un resultado con los desacuerdos marcados.",
   "run": "Consultar al consejo",
   "running": "El consejo está trabajando...",
   "final": "Resultado",
@@ -10,12 +43,79 @@
   "error": "Algo salió mal. Inténtalo de nuevo.",
   "tooMany": "Demasiadas solicitudes. Espera un minuto.",
   "disclaimer": "La IA puede equivocarse. Verifica tú mismo los datos importantes.",
-  "openIn": "Abrir en mi IA",
-  "copyOpen": "Copiar y abrir",
-  "copied": "Copiado. Si el chat está vacío, pega el texto (Ctrl+V o mantén pulsado).",
-  "copyFailed": "No se pudo copiar automáticamente. Selecciona el texto de abajo y cópialo.",
-  "popupBlocked": "La aplicación no se abrió. Ábrela tú y pega el texto.",
-  "promptTemplate": "Eres un asesor con experiencia para dueños de pequeños negocios. Tarea: {task}\n\nResponde paso a paso, sé concreto, indica dónde no estás seguro y termina con una lista corta de lo que debo verificar yo mismo.",
-  "yourPrompt": "Tu mensaje listo",
-  "emptyTask": "Escribe primero tu tarea."
+  "independent": "NEXTRA AI es una guía independiente. Los nombres y logotipos pertenecen a sus dueños.",
+  "cat": {
+    "business": {
+      "name": "Mi negocio",
+      "ph": "p. ej.: evalúa mi idea: un carrito de café móvil en Austin",
+      "prompt": "Eres un asesor con experiencia para dueños de pequeños negocios. Sé concreto, da cifras cuando puedas, indica dónde no estás seguro y termina con una lista corta de lo que debo verificar yo mismo. Tarea: {task}"
+    },
+    "answers": {
+      "name": "Respuestas más inteligentes",
+      "ph": "p. ej.: explica cómo funcionan las facturas para un freelancer en EE. UU.",
+      "prompt": "Responde con cuidado y paso a paso. Si no estás seguro, dilo. Pregunta: {task}"
+    },
+    "pictures": {
+      "name": "Imágenes",
+      "ph": "p. ej.: una idea de logotipo para un carrito de café móvil",
+      "prompt": "Crea una imagen para mí. Si falta algo importante, hazme primero una pregunta corta. Idea: {task}"
+    },
+    "video_short": {
+      "name": "Videos cortos",
+      "ph": "p. ej.: un anuncio de 30 segundos para mi cafetería",
+      "prompt": "Ayúdame a hacer un video corto de menos de 60 segundos. Dame un guion por escenas y luego crea el video si puedes. Idea: {task}"
+    },
+    "video_long": {
+      "name": "Videos largos",
+      "ph": "p. ej.: un video de 10 minutos sobre cómo abrir un carrito de café",
+      "prompt": "Ayúdame a planificar un video más largo. Dame un esquema, un guion y una lista de tomas. Idea: {task}"
+    },
+    "music": {
+      "name": "Música y canciones",
+      "ph": "p. ej.: una canción alegre para mi cafetería",
+      "prompt": "Ayúdame a crear una canción. Escribe la letra, describe el estilo y crea el audio si puedes. Idea: {task}"
+    }
+  },
+  "ctx": {
+    "goal": "Contexto: uso la IA sobre todo para: {goal}.",
+    "business": "Sobre mí: {b}"
+  },
+  "tip": {
+    "deepseek": "En DeepSeek, activa las opciones de pensamiento profundo y búsqueda para preguntas difíciles.",
+    "meta": "En Meta AI, elige el modo de pensamiento para preguntas difíciles."
+  },
+  "level": {
+    "btn": "Descubrir mi nivel",
+    "title": "3 preguntas rápidas",
+    "submit": "Mostrar mi nivel",
+    "pick": "Responde todas las preguntas.",
+    "q1": "¿Con qué frecuencia usas la IA?",
+    "a1": [
+      "Nunca o casi nunca",
+      "A veces",
+      "Todos los días"
+    ],
+    "q2": "¿Le has dado a la IA una tarea larga con varios pasos o archivos?",
+    "a2": [
+      "No",
+      "Una o dos veces",
+      "A menudo"
+    ],
+    "q3": "¿Comparas las respuestas de varias IA?",
+    "a3": [
+      "Nunca",
+      "A veces",
+      "Con regularidad"
+    ],
+    "names": {
+      "beginner": "Principiante",
+      "advanced": "Avanzado",
+      "pro": "Profesional"
+    },
+    "rec": {
+      "beginner": "Empieza con «Respuestas más inteligentes»: elige un mensaje, cópialo y abre tu IA. Luego prueba el consejo con una tarea real.",
+      "advanced": "Usa el consejo para comparar varias IA en una tarea y guarda una nota corta de tu negocio en tu perfil.",
+      "pro": "Usa el consejo en decisiones difíciles. Los agentes y la automatización llegan después."
+    }
+  }
 }

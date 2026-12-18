@@ -1,6 +1,0 @@
-[
-  {"id":"chatgpt","name":"ChatGPT","url":"https://chatgpt.com/","prefillUrl":"https://chatgpt.com/?q={q}","prefillVerified":false},
-  {"id":"claude","name":"Claude","url":"https://claude.ai/new","prefillUrl":"https://claude.ai/new?q={q}","prefillVerified":false},
-  {"id":"gemini","name":"Gemini","url":"https://gemini.google.com/app","prefillUrl":null,"prefillVerified":false},
-  {"id":"grok","name":"Grok","url":"https://grok.com/","prefillUrl":"https://grok.com/?q={q}","prefillVerified":false}
-]

@@ -1,8 +1,41 @@
 {
   "title": "NEXTRA AI",
   "tagline": "From Idea to Execution.",
-  "taskLabel": "Describe your task or idea",
-  "taskPlaceholder": "For example: I want to open a mobile coffee cart in Austin. Is this a good idea?",
+  "greeting": "Hi, {name}. What do you want to get done?",
+  "greetingAnon": "Hi. What do you want to get done?",
+  "onboard": {
+    "title": "Let's get to know each other",
+    "name": "Your name (optional)",
+    "namePh": "Type your name",
+    "goal": "I mostly use AI for",
+    "business": "One line about your business (optional)",
+    "businessPh": "e.g. I run a mobile coffee cart in Austin",
+    "start": "Start",
+    "skip": "Skip",
+    "privacy": "Saved only on this device."
+  },
+  "goals": {
+    "home": "Home",
+    "work": "Work",
+    "study": "Study",
+    "business": "My own business"
+  },
+  "step1": "1. What do you want as a result?",
+  "step2": "2. Describe it and open your AI",
+  "step3": "3. Or let a council of AIs decide here",
+  "taskLabel": "Your task or idea",
+  "promptLabel": "Your ready message",
+  "copyOpen": "Copy and open",
+  "openWeb": "Open website instead",
+  "appLabel": "Your AI",
+  "freeNote": "Free versions exist for these apps, with limits. Paid plans usually give deeper answers.",
+  "variesNote": "Not every app or plan can do this. If your app can't, it will tell you; try another one from the list.",
+  "copied": "Copied. If the chat is empty, just paste (Ctrl+V or long-press).",
+  "copyFailed": "Could not copy automatically. Select the text in the box and copy it.",
+  "popupBlocked": "The app did not open. Open it yourself and paste the text.",
+  "emptyTask": "Write your task first.",
+  "noApp": "No app yet? Use the website version, or install the app from your App Store or Google Play.",
+  "councilNote": "Several AIs from different companies answer separately, review each other, and you get one result with the disagreements marked.",
   "run": "Ask the council",
   "running": "The council is working...",
   "final": "Result",
@@ -10,12 +43,79 @@
   "error": "Something went wrong. Please try again.",
   "tooMany": "Too many requests. Please wait a minute.",
   "disclaimer": "AI can be wrong. Check important facts yourself.",
-  "openIn": "Open in my AI",
-  "copyOpen": "Copy and open",
-  "copied": "Copied. If the chat is empty, just paste (Ctrl+V or long-press).",
-  "copyFailed": "Could not copy automatically. Select the text below and copy it.",
-  "popupBlocked": "The app did not open. Open it yourself and paste the text.",
-  "promptTemplate": "You are an experienced advisor to small-business owners. Task: {task}\n\nAnswer step by step, be concrete, say where you are unsure, and finish with a short list of what I should verify myself.",
-  "yourPrompt": "Your ready message",
-  "emptyTask": "Write your task first."
+  "independent": "NEXTRA AI is an independent guide. Names and logos belong to their owners.",
+  "cat": {
+    "business": {
+      "name": "My business",
+      "ph": "e.g. Check my idea: a mobile coffee cart in Austin",
+      "prompt": "You are an experienced advisor to small-business owners. Be concrete, give numbers where you can, say where you are unsure, and end with a short list of what I should verify myself. Task: {task}"
+    },
+    "answers": {
+      "name": "Smarter answers",
+      "ph": "e.g. Explain how invoicing works for a freelancer in the US",
+      "prompt": "Answer carefully and step by step. If you are unsure, say so. Question: {task}"
+    },
+    "pictures": {
+      "name": "Pictures",
+      "ph": "e.g. A logo idea for a mobile coffee cart",
+      "prompt": "Create an image for me. If something important is missing, ask me one short question first. Idea: {task}"
+    },
+    "video_short": {
+      "name": "Short videos",
+      "ph": "e.g. A 30-second ad for my coffee cart",
+      "prompt": "Help me make a short video under 60 seconds. Give a script with scenes, then create the video if you can. Idea: {task}"
+    },
+    "video_long": {
+      "name": "Long videos",
+      "ph": "e.g. A 10-minute video about starting a coffee cart",
+      "prompt": "Help me plan a longer video. Give an outline, a script and a shot list. Idea: {task}"
+    },
+    "music": {
+      "name": "Music and songs",
+      "ph": "e.g. A cheerful song for my coffee cart",
+      "prompt": "Help me create a song. Write the lyrics and describe the style, and create the audio if you can. Idea: {task}"
+    }
+  },
+  "ctx": {
+    "goal": "Context: I mostly use AI for {goal}.",
+    "business": "About me: {b}"
+  },
+  "tip": {
+    "deepseek": "In DeepSeek, turn on the deeper-thinking and search options for harder questions.",
+    "meta": "In Meta AI, pick the thinking mode for harder questions."
+  },
+  "level": {
+    "btn": "Find out my level",
+    "title": "3 quick questions",
+    "submit": "Show my level",
+    "pick": "Please answer all questions.",
+    "q1": "How often do you use AI?",
+    "a1": [
+      "Never or almost never",
+      "Sometimes",
+      "Every day"
+    ],
+    "q2": "Have you given AI a long task with several steps or files?",
+    "a2": [
+      "No",
+      "Once or twice",
+      "Often"
+    ],
+    "q3": "Do you compare answers from several AIs?",
+    "a3": [
+      "Never",
+      "Sometimes",
+      "Regularly"
+    ],
+    "names": {
+      "beginner": "Beginner",
+      "advanced": "Advanced",
+      "pro": "Pro"
+    },
+    "rec": {
+      "beginner": "Start with “Smarter answers”: pick a message, copy it and open your AI. Then try the council on one real task.",
+      "advanced": "Use the council to compare several AIs on one task, and keep a short note about your business in your profile.",
+      "pro": "Use the council on hard decisions. Agents and automation are coming next."
+    }
+  }
 }

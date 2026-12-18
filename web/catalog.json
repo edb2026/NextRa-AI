@@ -1,0 +1,24 @@
+{
+  "_note": "Editorial data, reviewed:false means not yet checked against the live apps. Review monthly (docs/TASKS.md).",
+  "apps": [
+    {"id":"chatgpt","name":"ChatGPT","url":"https://chatgpt.com/","prefillUrl":"https://chatgpt.com/?q={q}"},
+    {"id":"claude","name":"Claude","url":"https://claude.ai/new","prefillUrl":"https://claude.ai/new?q={q}"},
+    {"id":"gemini","name":"Gemini","url":"https://gemini.google.com/app","prefillUrl":null},
+    {"id":"grok","name":"Grok","url":"https://grok.com/","prefillUrl":"https://grok.com/?q={q}"},
+    {"id":"meta","name":"Meta AI","url":"https://www.meta.ai/","prefillUrl":null},
+    {"id":"deepseek","name":"DeepSeek","url":"https://chat.deepseek.com/","prefillUrl":null},
+    {"id":"copilot","name":"Copilot","url":"https://copilot.microsoft.com/","prefillUrl":null}
+  ],
+  "categories": [
+    {"id":"business","reviewed":false,"apps":["chatgpt","claude","gemini","grok"]},
+    {"id":"answers","reviewed":false,"apps":["chatgpt","claude","gemini","grok","meta","deepseek","copilot"]},
+    {"id":"pictures","reviewed":false,"apps":["chatgpt","gemini","grok","meta","copilot"],"varies":true},
+    {"id":"video_short","reviewed":false,"apps":["gemini","grok","meta","chatgpt"],"varies":true},
+    {"id":"video_long","reviewed":false,"apps":["gemini","chatgpt","grok"],"varies":true},
+    {"id":"music","reviewed":false,"apps":["gemini","chatgpt"],"varies":true}
+  ],
+  "tips": [
+    {"app":"deepseek","category":"answers","key":"tip.deepseek","verified":false},
+    {"app":"meta","category":"answers","key":"tip.meta","verified":false}
+  ]
+}

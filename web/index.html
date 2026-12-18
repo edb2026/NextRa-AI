@@ -5,20 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NEXTRA AI</title>
   <style>
-    :root { --bg:#0b0d12; --fg:#e8eaf0; --muted:#8b92a5; --card:#151925; --accent:#6c8cff; }
+    :root { --bg:#0b0d12; --fg:#e8eaf0; --muted:#8b92a5; --card:#151925; --line:#2a3042; --accent:#6c8cff; }
     * { box-sizing: border-box; }
     body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
     main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
     header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
-    h1 { margin:0; font-size:1.4rem; }
-    .tag { color:var(--muted); margin:4px 0 24px; }
-    select, textarea, button { font:inherit; color:inherit; background:var(--card); border:1px solid #2a3042; border-radius:10px; padding:10px 12px; }
-    textarea { width:100%; min-height:120px; resize:vertical; }
-    button { background:var(--accent); border:0; color:#fff; cursor:pointer; margin-top:12px; }
+    h1 { margin:0; font-size:1.4rem; } h2 { font-size:1.05rem; margin:28px 0 10px; }
+    .tag { color:var(--muted); margin:4px 0 12px; }
+    select, textarea, input, button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+    textarea, input[type=text] { width:100%; }
+    textarea { min-height:96px; resize:vertical; }
+    button { cursor:pointer; }
+    button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
     button:disabled { opacity:.6; cursor:wait; }
-    .card { background:var(--card); border-radius:12px; padding:16px; margin-top:20px; white-space:pre-wrap; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; }
+    .grid button[aria-pressed=true] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+    .card { background:var(--card); border-radius:12px; padding:16px; margin-top:16px; white-space:pre-wrap; }
+    .panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:16px; }
+    label { display:block; margin:10px 0 4px; }
     details { margin-top:16px; color:var(--muted); }
     small { color:var(--muted); display:block; margin-top:24px; }
+    [hidden] { display:none !important; }
   </style>
 </head>
 <body>
@@ -28,20 +36,59 @@
     <select id="lang" aria-label="Language"></select>
   </header>
   <p class="tag" id="tagline"></p>
-  <label for="task" id="taskLabel"></label>
-  <textarea id="task"></textarea>
-  <button id="run"></button>
-  <section id="openBox" style="margin-top:28px">
-    <label for="appSel" id="openIn"></label>
-    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px">
-      <select id="appSel" aria-label="AI app"></select>
-      <button id="copyOpen" style="margin-top:0"></button>
+  <p id="greeting"></p>
+
+  <section id="onboard" class="panel" hidden>
+    <strong data-i18n="onboard.title"></strong>
+    <label for="obName" data-i18n="onboard.name"></label>
+    <input type="text" id="obName" autocomplete="given-name">
+    <label for="obGoal" data-i18n="onboard.goal"></label>
+    <select id="obGoal"></select>
+    <label for="obBiz" data-i18n="onboard.business"></label>
+    <input type="text" id="obBiz">
+    <p class="tag" data-i18n="onboard.privacy"></p>
+    <div class="row">
+      <button class="primary" id="obStart" data-i18n="onboard.start"></button>
+      <button id="obSkip" data-i18n="onboard.skip"></button>
     </div>
-    <p id="status" class="tag" role="status"></p>
-    <label for="prompt" id="yourPrompt"></label>
-    <textarea id="prompt" readonly></textarea>
   </section>
-  <div id="out"></div>
+
+  <section id="step1">
+    <h2 data-i18n="step1"></h2>
+    <div id="cats" class="grid"></div>
+    <p class="tag" id="catNote"></p>
+  </section>
+
+  <section id="step2">
+    <h2 data-i18n="step2"></h2>
+    <label for="task" data-i18n="taskLabel"></label>
+    <textarea id="task"></textarea>
+    <label for="prompt" data-i18n="promptLabel"></label>
+    <textarea id="prompt" readonly></textarea>
+    <label for="appSel" data-i18n="appLabel"></label>
+    <div class="row" style="margin-top:0">
+      <select id="appSel"></select>
+      <button class="primary" id="copyOpen" data-i18n="copyOpen"></button>
+      <button id="openWeb" data-i18n="openWeb"></button>
+    </div>
+    <p class="tag" id="status" role="status"></p>
+    <p class="tag" id="tips"></p>
+    <p class="tag" data-i18n="freeNote"></p>
+    <p class="tag" data-i18n="noApp"></p>
+  </section>
+
+  <section id="step3">
+    <h2 data-i18n="step3"></h2>
+    <p class="tag" data-i18n="councilNote"></p>
+    <button class="primary" id="run" data-i18n="run"></button>
+    <div id="out"></div>
+  </section>
+
+  <section id="levelBox">
+    <button id="levelBtn" data-i18n="level.btn"></button>
+    <div id="quiz" class="panel" hidden></div>
+  </section>
+
   <small id="disclaimer"></small>
 </main>
 <script src="app.js"></script>
